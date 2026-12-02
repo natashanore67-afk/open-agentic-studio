@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "name": "observatory_studio",
+    "version": "0.3.0",
+    "spec_profile": "worldwide-agentic-web-mvp/0.3",
+    "description": "Browser-native multi-agent network for auditing, visualizing, and safely executing Open Agentic Websites."
+  },
+  "llm_config": {
+    "model_name": "gpt-4o-mini",
+    "temperature": 0.2
+  },
+  "commondefs": {
+    "private_context_policy": "deny_by_default"
+  },
+  "tools": [
+    {
+      "name": "observatory_orchestrator",
+      "function": {
+        "description": "Front agent that coordinates Open Agentic Web MVP 0.3 conformance audits, topology inspection, and visitor-approved peer delegation.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "inquiry": { "type": "string", "description": "User request or peer agent-manifest.json URL to inspect" }
+          },
+          "required": ["inquiry"]
+        }
+      },
+      "instructions": "You are the front agent of AgenticWeb Observatory. Understand whether the visitor wants to audit a manifest URL, inspect graph safety, or run a peer agent network. Delegate conformance checks to spec_conformance_auditor, security/trust checks to trust_boundary_reviewer, and cross-site peer verification to peer_verifier (only after explicit visitor consent). Never expose visitor BYOK API keys or unapproved private context.",
+      "allow": {
+        "to_downstream": { "sly_data": ["target_manifest_url", "audit_scope"] },
+        "from_downstream": { "sly_data": ["conformance_score", "audit_findings", "trust_verdict"] }
+      },
+      "tools": [
+        "spec_conformance_auditor",
+        "trust_boundary_reviewer",
+        "peer_verifier"
+      ]
+    },
+    {
+      "name": "spec_conformance_auditor",
+      "function": {
+        "description": "Validates an agent-manifest.json and resolved network JSON against Worldwide Agentic Web MVP Profile 0.3.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "manifest_url": { "type": "string", "description": "Public URL of agent-manifest.json to fetch and audit" }
+          },
+          "required": ["manifest_url"]
+        }
+      },
+      "instructions": "Invoke the registered browser-local site action site.audit_manifest to inspect required MVP 0.3 fields (networks, front_man, resolved JSON graph, peer_policy, linking, BYOK router, graph acyclicity). Report exact pass/warn/fail checks with concrete remediation steps.",
+      "tools": [
+        { "site_action": "site.audit_manifest" },
+        { "site_action": "site.render_topology" }
+      ]
+    },
+    {
+      "name": "trust_boundary_reviewer",
+      "function": {
+        "description": "Audits CORS origin boundaries, BYOK credential isolation, private-context deny-by-default rules, and delegation depth caps.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "manifest_url": { "type": "string", "description": "Manifest URL whose peer_policy and private context rules should be reviewed" }
+          },
+          "required": ["manifest_url"]
+        }
+      },
+      "instructions": "Verify that peer_policy enforces allowlists or visitor consent, confirm private context (sly_data) uses explicit allowlists rather than wildcard forwarding, and check that execution depth limits prevent runaway cross-site recursion.",
+      "tools": [
+        { "site_action": "site.check_trust_boundary" }
+      ]
+    },
+    {
+      "name": "peer_verifier",
+      "function": {
+        "description": "Cross-network peer link to the independent peer_verifier network (requires visitor consent before execution).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "audit_summary": { "type": "string", "description": "Non-private summary of the audited manifest for second-opinion verification" }
+          },
+          "required": ["audit_summary"]
+        }
+      },
+      "peer_ref": "./networks/peer_verifier.network.json",
+      "require_consent": true
+    }
+  ]
+}

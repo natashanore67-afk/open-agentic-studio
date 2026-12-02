@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "observatory_studio",
+  "front_man": "observatory_orchestrator",
+  "available": false,
+  "reason": "Pure static browser-first deployment; browser-local WebMCP site actions run client-side."
+}

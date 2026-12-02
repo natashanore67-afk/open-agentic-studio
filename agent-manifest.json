@@ -1,0 +1,109 @@
+{
+  "brand": "AgenticWeb Observatory",
+  "spec_profile": "worldwide-agentic-web-mvp/0.3",
+  "networks": [
+    {
+      "name": "observatory_studio",
+      "front_man": "observatory_orchestrator",
+      "hocon": "./networks/observatory_studio.network.json",
+      "description": "Audit any Open Agentic Website against MVP Profile 0.3, visualize its multi-agent topology, inspect CORS & trust boundaries, and run peer networks inside the browser with visitor consent.",
+      "tags": [
+        "infrastructure",
+        "trust-tools",
+        "conformance-auditor",
+        "reusable-runtime",
+        "mvp-0.3"
+      ],
+      "sample_queries": [
+        "Audit this site's own agent-manifest.json against Worldwide Agentic Web MVP Profile 0.3.",
+        "Inspect the official Tidewhistle Guesthouse reference manifest and list its peer policy and front agent.",
+        "Delegate a trust-boundary & private-context security review to the peer_verifier network.",
+        "Explain how visitor BYOK credentials stay isolated from linked peer agent sites."
+      ]
+    },
+    {
+      "name": "peer_verifier",
+      "front_man": "trust_auditor",
+      "hocon": "./networks/peer_verifier.network.json",
+      "description": "Independent peer agent network that audits CORS headers, deny-by-default sly_data private context rules, and execution depth limits.",
+      "tags": [
+        "peer-network",
+        "security-audit",
+        "trust-boundary"
+      ],
+      "sample_queries": [
+        "Check whether a peer network leaks private context across origins.",
+        "Verify execution depth and cycle protection for a multi-agent graph."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "supported_presets": [
+      { "id": "deterministic", "label": "Built-in Deterministic Local Engine (No API Key)", "base_url": "local://deterministic" },
+      { "id": "otari", "label": "Mozilla Otari (Hackathon Free Credits)", "base_url": "https://api.otari.ai/api/v1" },
+      { "id": "openrouter", "label": "OpenRouter (BYOK)", "base_url": "https://openrouter.ai/api/v1" },
+      { "id": "openai", "label": "OpenAI (BYOK)", "base_url": "https://api.openai.com/v1" },
+      { "id": "ollama", "label": "Local Ollama (localhost:11434)", "base_url": "http://localhost:11434/v1" }
+    ]
+  },
+  "allowed_peers": [
+    "https://raw.githubusercontent.com",
+    "https://worldwideagenticweb.org",
+    "http://localhost:8080",
+    "http://127.0.0.1:8080"
+  ],
+  "peer_policy": {
+    "mode": "allowlist_with_consent",
+    "deny_origins": [],
+    "require_visitor_consent": true,
+    "private_context_default": "deny",
+    "max_delegation_depth": 4,
+    "note": "Only contacts peer sites after explicit visitor approval; BYOK router keys never leave the caller browser origin."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "observatory_studio",
+    "front_man": "observatory_orchestrator",
+    "available": false,
+    "reason": "Pure static browser-first deployment; registered browser-local WebMCP site actions run client-side without a server."
+  },
+  "theme": {
+    "primary": "#38bdf8",
+    "accent": "#a855f7",
+    "surface": "#0b1120"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "observatory_studio",
+        "front_man": "observatory_orchestrator",
+        "aliases": ["observatory_studio", "observatory_orchestrator", "spec_auditor"],
+        "url": "observatory_studio"
+      },
+      {
+        "network": "peer_verifier",
+        "front_man": "trust_auditor",
+        "aliases": ["peer_verifier", "trust_auditor"],
+        "url": "peer_verifier"
+      }
+    ],
+    "imports": [
+      {
+        "alias": "tidewhistle_reference",
+        "url": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/examples/guesthouse_agentified/agent-manifest.json"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained": true,
+    "cors_required": true
+  }
+}

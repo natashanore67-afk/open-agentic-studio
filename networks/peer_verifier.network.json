@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "name": "peer_verifier",
+    "version": "0.3.0",
+    "spec_profile": "worldwide-agentic-web-mvp/0.3",
+    "description": "Independent peer agent network providing second-opinion trust & security verification across browser origins."
+  },
+  "llm_config": {
+    "model_name": "gpt-4o-mini",
+    "temperature": 0.1
+  },
+  "tools": [
+    {
+      "name": "trust_auditor",
+      "function": {
+        "description": "Front agent of peer_verifier that verifies fail-closed trust boundaries and reports independent security attestation.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "audit_summary": { "type": "string", "description": "Sanitized audit summary passed after visitor consent" }
+          },
+          "required": ["audit_summary"]
+        }
+      },
+      "instructions": "Review the caller's sanitized audit summary without requesting any private visitor credentials or router keys. Confirm whether the target agent network adheres to fail-closed CORS boundaries, bounded delegation depth, and explicit private-context allowlists.",
+      "tools": [
+        { "site_action": "site.issue_attestation" }
+      ]
+    }
+  ]
+}

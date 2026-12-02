@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "networks": {
+    "observatory_studio": {
+      "peer_verifier": "./networks/peer_verifier.network.json",
+      "tidewhistle_reference": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/examples/guesthouse_agentified/agent-manifest.json"
+    },
+    "peer_verifier": {}
+  }
+}

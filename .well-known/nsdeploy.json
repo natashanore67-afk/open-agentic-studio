@@ -1,0 +1,26 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "observatory_studio",
+      "front_man": "observatory_orchestrator",
+      "aliases": ["observatory_studio", "observatory_orchestrator", "spec_auditor"],
+      "url": "observatory_studio"
+    },
+    {
+      "network": "peer_verifier",
+      "front_man": "trust_auditor",
+      "aliases": ["peer_verifier", "trust_auditor"],
+      "url": "peer_verifier"
+    }
+  ],
+  "imports": [
+    {
+      "alias": "tidewhistle_reference",
+      "url": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/examples/guesthouse_agentified/agent-manifest.json"
+    }
+  ],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
