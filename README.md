@@ -1,5 +1,9 @@
 # AgenticWeb Observatory (`open-agentic-studio`)
 
+> **Live Open Agentic Website (GitHub Pages, HTTPS + CORS `*`)**: https://natashanore67-afk.github.io/open-agentic-studio/
+> **Live Manifest (`100/100 Grade A+` MVP Profile 0.3)**: https://natashanore67-afk.github.io/open-agentic-studio/agent-manifest.json
+> **Live Link Discovery**: https://natashanore67-afk.github.io/open-agentic-studio/.well-known/nsdeploy.json
+
 Built for the **Cognizant Open Agentic Web Challenge** (Devpost — \$10,000 Cash Prize Pool, Deadline: Jan 11, 2027).
 
 ## What It Is
